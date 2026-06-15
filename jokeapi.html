@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Random Joke</title>
+</head>
+<body>
+
+    <button onclick="getJoke()">Get Joke</button>
+
+    <h3 id="joke"></h3>
+
+    <script>
+        async function getJoke() {
+
+            let response = await fetch("https://v2.jokeapi.dev/joke/Any?type=single");
+
+            let data = await response.json();
+
+            document.getElementById("joke").innerText = data.joke;
+        }
+    </script>
+
+</body>
+</html>
